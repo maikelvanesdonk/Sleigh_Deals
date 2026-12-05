@@ -1,0 +1,20 @@
+SLEIGH DEALS — LIVING WORLD 2.1 / DYNAMIC LOADING (Phase 10.1)
+
+STARTEN
+1. Pak het HELE ZIP-bestand uit naar een eigen map.
+2. Open index.html in Chrome, Edge of Firefox. De submappen moeten naast index.html blijven.
+3. Indien een browser lokale scripts of media blokkeert: serveer de hele map via een gewone statische webserver. Bijvoorbeeld, als Python al is geïnstalleerd: open een terminal in deze map, voer `python -m http.server 8000` uit en open http://localhost:8000/. Voor online hosting: upload de volledige inhoud, niet alleen index.html.
+
+WAT VERANDERDE
+- Gebaseerd op het ongewijzigde originele Living World 2.1-bestand (8.404.364 bytes), niet op de trage Phase 10 of Premium Miniature.
+- index.html bevat de oorspronkelijke UI en PixiJS-bundel; engine/game.js bevat gedeelde spelcode en renderer. worlds/ bevat de vier afzonderlijke wereldbouwers. Alleen village.js wordt bij de start geladen; andere bouwers worden op aanvraag of vlak bij een toegankelijk portaal geladen. Preload laadt de bouwfunctie, niet de hele scène.
+- minigames/ bevat acht toegangspunten (inclusief de slee-game met zijn eigen subspelletjes). assets/ bevat vijf WebP-afbeeldingen en een MP3-bestand, bytegetrouw uit de oorspronkelijke data gehaald. Geen asset-download bij het hoofdmenu. Google Fonts-verwijzing uit de slee-game verwijderd zodat deze lokaal blijft werken met de bestaande systeemlettertype-fallback.
+- Geen nieuwe verplichte wachttijd, fade of wijzigingen aan de bestaande wereldrenderer. Eerder geladen functies blijven in geheugen voor snelle herintrede. Dit is modulair laden, geen volledige wereld- of GPU-memory-unloading.
+- Originele opslagstructuur en voortgangslogica behouden. Browseropslag is gebonden aan de locatie/origin: een andere map, URL of browser kan als een nieuw spel beginnen. Bewaar de originele master en bestaande saves.
+
+TESTS
+- Node syntaxcontrole van alle JS-bestanden.
+- Chromium met gesimuleerde lokale opslag, Canvas 2D-fallback en onderschepte bestandsrequests: opstart zonder minigames/media; prefetch van IJsgrot terwijl Kerstdorp actief blijft; zes portaalroutes; openen en sluiten acht minigamevensters; daadwerkelijk laden van de slee-iframe en verzoek voor los MP3-bestand; geen JavaScript-pageerrors in de geslaagde testreeks. Test met viewport 430x760 bij minigames. Geen complete playthrough, echte GPU-meting of directe file://-navigatie getest (testomgeving blokkeerde navigatie).
+- 1.324.601 bytes opstartbestanden, tegenover 8.404.364 bytes oorspronkelijke HTML (84,24% minder ongecomprimeerde startdata; geen gemeten tijdswinst).
+
+Let op: dit is een ontwikkelversie, geen beveiligde distributie; clientcode is leesbaar. Aanbiedingen zijn voorbeelden zoals in de Stable Master.
