@@ -10,5 +10,6 @@ Version: Living World 2.1
 Stage: Pre-Alpha
 Technology: JavaScript · PixiJS
 Developer: Maikel van Esdonk
+Licentie: GPL v3
 
 🎄 The adventure has only just begun.
