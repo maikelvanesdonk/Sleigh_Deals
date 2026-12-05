@@ -14,8 +14,7 @@ I actually vibe-coded this project using GPT and a little bit of Claude. Just fo
 - **Developer:** Maikel van Esdonk
 - **Source code licence:** GNU GPL v3.0, where applicable
 
-This project is far from finished. 
-Consider it an experimental playground for game development, rendering techniques, world design and interactive retail experiences.
+This project is far from finished. Consider it an experimental playground for game development, rendering techniques, world design and interactive retail experiences.
 
 ## 🎮 Gaming Inspirations
 
